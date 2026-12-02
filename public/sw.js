@@ -6,7 +6,7 @@
  * + Background Sync ("estante-sync") y actualización controlada ("SKIP_WAITING")
  */
 
-const SW_VERSION = "estante-v1.0.0";
+const SW_VERSION = "estante-v2.0.0";
 const STATIC_CACHE = `estante-static-${SW_VERSION}`;
 const DATA_CACHE = `estante-data-${SW_VERSION}`;
 const COVERS_CACHE = `estante-covers-${SW_VERSION}`;
