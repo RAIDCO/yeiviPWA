@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum BookStatus {
+  LEYENDO
+  POR_LEER
+  TERMINADO
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  annualGoal   Int      @default(12)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  books        Book[]
+}
+
+model Book {
+  id          String     @id @default(cuid())
+  clientId    String?    @unique
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  author      String
+  status      BookStatus @default(POR_LEER)
+  totalPages  Int        @default(250)
+  currentPage Int        @default(0)
+  rating      Int?
+  coverUrl    String?
+  publishYear Int?
+  lentTo      String?
+  notes       String?
+  finishedAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([userId, updatedAt(sort: Desc)])
+}
